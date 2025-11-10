@@ -1,0 +1,30 @@
+<section class="container py-5">
+  <div class="row align-items-center">
+    <div class="col-lg-12 mb-4">
+      <div class="card card-dark p-4 shadow-sm d-flex align-items-center">
+        <h1 class="hero-title">Repositorio de APIs — Práctica para la Evaluación</h1>
+        <div class="mt-3">
+          <a class="btn btn-accent me-2" href="#/apis">Explorar APIs</a>
+          <a class="btn btn-outline-light" href="#/docs">Ver documentación</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row mt-4">
+    <div class="col-xl-12 mb-3 d-flex justify-content-evenly flex-wrap">
+      @for(ruta of rutas; track $index){
+
+      <div class="card card-dark p-3 d-flex align-items-center">
+        <h6>{{ ruta.nombre }}</h6>
+        <img class="p-2" width="190px" src="{{ ruta.imagen }}" alt="{{ ruta.nombre }}" />
+        <p class="muted">{{ ruta.descripcion }}</p>
+        <a class="btn btn-danger" 
+        routerLink={{ruta.ruta}}>Ir a la Api
+        test
+        </a>
+      </div>
+      }
+    </div>
+  </div>
+</section>

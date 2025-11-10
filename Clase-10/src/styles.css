@@ -1,0 +1,79 @@
+/* Global dark theme variables and base styles for the app */
+:root {
+  --bg-dark: #1f2326; /* gris oscuro */
+  --panel-dark: #25282b;
+  --text: #e9ecef;
+  --muted: #c6c9cc;
+  --accent: #ff7a18; /* naranja */
+  --accent-strong: #ff7a18;
+  --radius: 8px;
+}
+
+html,
+body {
+  height: 100%;
+}
+body {
+  background-color: var(--bg-dark);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+  margin: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Make Bootstrap components blend with dark theme */
+.navbar,
+.bg-dark,
+.bg-body-dark {
+  background-color: var(--panel-dark) !important;
+}
+.navbar a,
+.navbar-brand,
+.nav-link {
+  color: var(--text) !important;
+}
+.nav-link:hover,
+.nav-link:focus {
+  color: var(--accent) !important;
+}
+.btn-accent {
+  background: linear-gradient(90deg, var(--accent), #ff9a3d);
+  color: #fff;
+  border: none;
+}
+.btn-accent:hover {
+  filter: brightness(0.95);
+}
+
+/* Cards / panels */
+.card-dark {
+  background-color: var(--panel-dark);
+  border: 1px solid rgba(255, 255, 255, 0.03);
+  color: var(--text);
+}
+
+/* Footer */
+.app-footer {
+  background: linear-gradient(180deg, rgba(31, 35, 38, 1), rgba(21, 23, 25, 1));
+  color: var(--muted);
+  padding: 2rem 0;
+}
+.app-footer a {
+  color: var(--muted);
+}
+.app-footer a:hover {
+  color: var(--accent);
+}
+
+/* Responsive tweaks */
+@media (max-width: 576px) {
+  .hero-title {
+    font-size: 1.4rem;
+  }
+}
+
+/* small helper */
+.muted {
+  color: var(--muted);
+}

@@ -1,0 +1,36 @@
+import { Component, OnInit } from '@angular/core';
+import { ValorantInterface } from '../../common/valorant-interface';
+import { ValorantService } from '../../service/valorant-service';
+
+@Component({
+  selector: 'app-valorant-component',
+  imports: [],
+  templateUrl: './valorant-component.html',
+  styleUrl: './valorant-component.css',
+})
+export class ValorantComponent implements OnInit{
+  allAgentes!:ValorantInterface
+  
+  constructor(private service: ValorantService){}
+
+  ngOnInit(): void {
+    this.loadAllAgentes();
+  }
+
+  loadAllAgentes() {
+    this.service.getAllAgentes().subscribe(
+      {
+        next:(data)=>{
+          this.allAgentes = data
+        },
+        error:(err)=>{
+          console.log('no se cargaron los datos por :', err)
+        },
+        complete:()=>{
+          console.log('carga correcta los datos')
+        }
+      }
+    )
+  }
+
+}

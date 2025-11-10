@@ -1,0 +1,23 @@
+import { HttpClient } from '@angular/common/http';
+import { Injectable } from '@angular/core';
+import { Observable } from 'rxjs';
+import { Agente, ValorantInterface } from '../common/valorant-interface';
+
+@Injectable({
+  providedIn: 'root',
+})
+export class ValorantService {
+  private readonly url = 'https://valorant-api.com/v1/agents/'
+  constructor(
+    private http: HttpClient
+  ){}
+
+  getAllAgentes():Observable<ValorantInterface>{
+    return this.http.get<ValorantInterface>(this.url);
+  }
+
+  getAgente(uuid: string ):Observable<Agente>{
+    return this.http.get<Agente>(this.url + uuid);
+  }
+  
+}

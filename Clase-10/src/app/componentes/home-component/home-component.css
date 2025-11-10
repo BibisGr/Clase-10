@@ -1,0 +1,15 @@
+.hero-title {
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+}
+.lead {
+  color: var(--muted);
+}
+.card-dark pre {
+  background: transparent;
+  border: none;
+  color: var(--muted);
+}
+.card-dark h6 {
+  color: var(--text);
+}
