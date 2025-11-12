@@ -1,1 +1,35 @@
-<p>final-space-component works!</p>
+<h1>Final Space</h1>
+<div class="d-flex flex-wrap justify-content-around">
+    @for (personaje of characterAll; track personaje.id) {
+    <div class="card">
+        <div class="card-header">
+            <img src={{personaje.img_url}} alt={{personaje.name}}>
+        </div>
+
+        <div class="card-body">
+            <h2>{{personaje.name}}</h2>
+            <ul>
+                <h6>Alias:</h6>
+                @for (alias of personaje.alias; track $index) {
+                    <li>{{alias}}</li>
+                }
+            </ul>
+            <p>Gender: {{personaje.gender}}</p>
+            <p>Hair: {{personaje.hair}}</p>
+            <p>Origin: {{personaje.origin}}</p>
+            <p>Specie: {{personaje.species}}</p>
+            <p>Status: {{personaje.status}}</p>
+            <h6>Habilities</h6>
+            <ul>
+                @for (habilidad of personaje.abilities; track $index) {
+                    <li>{{habilidad}}</li>
+                }
+            </ul>
+        </div>
+        <div class="card-footar">
+            <p>ID:{{personaje.species}}</p>
+        </div>
+    </div>
+
+    }
+</div>

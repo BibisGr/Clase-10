@@ -1,0 +1,28 @@
+ .mh-card {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.mh-card .description {
+    max-height: 10em;
+    /* approx 2 lines */
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.mh-card .card-header {
+    background: linear-gradient(90deg, #f8f9fa, #eef2f6);
+}
+
+.mh-card .badge {
+    font-weight: 600;
+}
+
+.mh-card .list-group-item {
+    background: transparent;
+}
+
+.mh-card .card-footer {
+    background: transparent;
+}

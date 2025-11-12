@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { ValorantInterface } from '../../common/valorant-interface';
+import { Agente, ValorantInterface } from '../../common/valorant-interface';
 import { ValorantService } from '../../service/valorant-service';
 
 @Component({
@@ -9,7 +9,8 @@ import { ValorantService } from '../../service/valorant-service';
   styleUrl: './valorant-component.css',
 })
 export class ValorantComponent implements OnInit{
-  allAgentes!:ValorantInterface
+  allAgentes!:ValorantInterface //si es un objeto
+  // agente:Agente[] = [] //asi si es un array
   
   constructor(private service: ValorantService){}
 

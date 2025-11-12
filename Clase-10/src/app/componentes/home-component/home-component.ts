@@ -34,6 +34,7 @@ export class HomeComponent {
       descripcion: 'Esta es la Api de Valorant'
     }
     
+    
   ]
 
 }

@@ -1,1 +1,67 @@
-<p>monster-hunter-component works!</p>
+<div class="container-fluid">
+    <div class="row mb-4">
+        <div class="col-12">
+            <h1 class="display-6">Monstruos</h1>
+            <p class="text-muted">Lista de monstruos con información resumida (basado en MonsterHunterInterface).</p>
+        </div>
+    </div>
+
+     <div class="row">
+        <div class="col-12 d-flex flex-wrap gap-3 justify-content-center">
+            @for (monster of allMonsters.monsters; track monster.monster_id) {
+            <div class="card mh-card" style="width: 22rem;">
+                <div class="card-header d-flex justify-content-between align-items-start">
+                    <div>
+                        <h5 class="card-title mb-0">{{monster.name}}</h5>
+                        <small class="text-muted">#{{monster.monster_id}} · {{monster.element}} · {{monster.category}}</small>
+                    </div>
+                    <div class="text-end">
+                        <img src={{monster.image_url} alt="">
+                        </div>
+                </div>
+                <div class="card-body">
+                    <p class="card-text description">{{monster.ranking}}</p>
+
+                    <div class="mb-2">
+                        <strong>Elements</strong>
+                        <div>
+                            @for (el of monster.ranking; track $index) {
+                            <span class="badge bg-info text-dark me-1">{{el}}</span>
+                            }
+                        </div>
+                    </div>
+
+                    <div class="mb-2">
+                        <strong>bgm</strong>
+                        <div>
+                            @for (w of monster.bgm; track $index) {
+                            <span class="badge bg-warning text-dark me-1">{{w.name}}
+                                <small>({{w.url}}★)</small></span>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+            }
+        </div>
+    </div> 
+<!-- 
+    <div class="row mt-4">
+        <div class="col-12">
+            <h2 class="h5">Armas (resumen)</h2>
+        </div>
+        <div class="col-12 d-flex flex-wrap gap-3 justify-content-center">
+            @for (arma of allWeapons; track arma.id) {
+            <div class="card" style="width: 18rem;">
+                <div class="card-body">
+                    <h5 class="card-title">{{arma.name}}</h5>
+                    <h6 class="card-subtitle mb-2 text-muted">{{arma.type}} · Rarity: {{arma.rarity}}</h6>
+                    <p class="card-text">Ataque: {{arma.attack.display || arma.attack.raw}}</p>
+                </div>
+                <div class="card-footer small text-muted">ID: {{arma.id}}</div>
+            </div>
+            }
+        </div>
+    </div> -->
+
+</div>
