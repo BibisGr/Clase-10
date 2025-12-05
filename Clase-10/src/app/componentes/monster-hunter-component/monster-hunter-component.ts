@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { MonsterHunterService } from '../../service/monster-hunter-service';
-import { MonsterHunterWeaponsInterface } from '../../common/MonterHunterWeaponsInterface';
-import { MonsterHunterInterface } from '../../common/monsterHunterInterface';
+import { Weapons } from '../../common/MonterHunterWeaponsInterface';
+import { Monster } from '../../common/monsterHunterInterface';
 
 @Component({
   selector: 'app-monster-hunter-component',
@@ -10,8 +10,8 @@ import { MonsterHunterInterface } from '../../common/monsterHunterInterface';
   styleUrl: './monster-hunter-component.css',
 })
 export class MonsterHunterComponent implements OnInit {
-  allMonsters!: MonsterHunterInterface;
-  allWeapons: MonsterHunterWeaponsInterface[] = []
+  allMonsters: Monster[] = [];
+  allWeapons: Weapons[] = []
 
   constructor(private serviceMonsterHunter: MonsterHunterService) { }
 

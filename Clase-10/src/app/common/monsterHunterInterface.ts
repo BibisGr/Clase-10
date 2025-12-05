@@ -1,26 +1,95 @@
-export interface MonsterHunterInterface{
- total: number
-  monsters: Monster[]
-}
-
 export interface Monster {
-  monster_id: string
+  id: number
+  type: string
+  species: string
+  elements: string[]
   name: string
+  description: string
+  ailments: Ailment[]
+  locations: Location[]
+  resistances: Resistance[]
+  weaknesses: Weakness[]
+  rewards: Reward[]
+}
+
+export interface Ailment {
+  id: number
+  name: string
+  description: string
+  recovery: Recovery
+  protection: Protection
+}
+
+export interface Recovery {
+  actions: string[]
+  items: Item[]
+}
+
+export interface Item {
+  id: number
+  rarity: number
+  value: number
+  carryLimit: number
+  name: string
+  description: string
+}
+
+export interface Protection {
+  skills: Skill[]
+  items: Item2[]
+}
+
+export interface Skill {
+  id: number
+  name: string
+  description: string
+}
+
+export interface Item2 {
+  id: number
+  rarity: number
+  value: number
+  carryLimit: number
+  name: string
+  description: string
+}
+
+export interface Location {
+  id: number
+  zoneCount: number
+  name: string
+}
+
+export interface Resistance {
   element: string
-  another_name: string
-  category: string
-  title: string[]
-  ranking: Ranking[]
-  image_url: string
-  bgm: Bgm[]
+  condition?: string
 }
 
-export interface Ranking {
-  ranking: string
-  vote_year: string
+export interface Weakness {
+  element: string
+  stars: number
+  condition?: string
 }
 
-export interface Bgm {
-  name?: string
-  url: string
+export interface Reward {
+  id: number
+  item: Item3
+  conditions: Condition[]
+}
+
+export interface Item3 {
+  id: number
+  rarity: number
+  carryLimit: number
+  value: number
+  name: string
+  description: string
+}
+
+export interface Condition {
+  type: string
+  rank: string
+  quantity: number
+  chance: number
+  subtype?: string
 }

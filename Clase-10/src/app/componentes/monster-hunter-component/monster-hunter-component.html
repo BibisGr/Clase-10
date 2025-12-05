@@ -1,67 +1,171 @@
-<div class="container-fluid">
-    <div class="row mb-4">
+<div class="container-fluid py-5"
+    style="background: linear-gradient(135deg, #0f0f1e 0%, #1a1a2e 100%); min-height: 100vh;">
+    <div class="row mb-5">
         <div class="col-12">
-            <h1 class="display-6">Monstruos</h1>
-            <p class="text-muted">Lista de monstruos con información resumida (basado en MonsterHunterInterface).</p>
+            <h1 class="display-4 fw-bold mb-2" style="color: #00d9ff;">Monster Hunter Database</h1>
+            <p class="lead" style="color: #b0b0b0;">Explora todos los monstruos con información detallada</p>
         </div>
     </div>
 
-     <div class="row">
-        <div class="col-12 d-flex flex-wrap gap-3 justify-content-center">
-            @for (monster of allMonsters.monsters; track monster.monster_id) {
-            <div class="card mh-card" style="width: 22rem;">
-                <div class="card-header d-flex justify-content-between align-items-start">
-                    <div>
-                        <h5 class="card-title mb-0">{{monster.name}}</h5>
-                        <small class="text-muted">#{{monster.monster_id}} · {{monster.element}} · {{monster.category}}</small>
-                    </div>
-                    <div class="text-end">
-                        <img src={{monster.image_url} alt="">
-                        </div>
-                </div>
-                <div class="card-body">
-                    <p class="card-text description">{{monster.ranking}}</p>
-
-                    <div class="mb-2">
-                        <strong>Elements</strong>
-                        <div>
-                            @for (el of monster.ranking; track $index) {
-                            <span class="badge bg-info text-dark me-1">{{el}}</span>
-                            }
-                        </div>
-                    </div>
-
-                    <div class="mb-2">
-                        <strong>bgm</strong>
-                        <div>
-                            @for (w of monster.bgm; track $index) {
-                            <span class="badge bg-warning text-dark me-1">{{w.name}}
-                                <small>({{w.url}}★)</small></span>
-                            }
-                        </div>
-                    </div>
-                </div>
-            </div>
-            }
-        </div>
-    </div> 
-<!-- 
-    <div class="row mt-4">
+    <div class="row">
         <div class="col-12">
-            <h2 class="h5">Armas (resumen)</h2>
-        </div>
-        <div class="col-12 d-flex flex-wrap gap-3 justify-content-center">
-            @for (arma of allWeapons; track arma.id) {
-            <div class="card" style="width: 18rem;">
-                <div class="card-body">
-                    <h5 class="card-title">{{arma.name}}</h5>
-                    <h6 class="card-subtitle mb-2 text-muted">{{arma.type}} · Rarity: {{arma.rarity}}</h6>
-                    <p class="card-text">Ataque: {{arma.attack.display || arma.attack.raw}}</p>
+            <div class="d-flex flex-wrap gap-4 justify-content-center">
+                @for (monster of allMonsters; track monster.id) {
+                <div class="mh-monster-card">
+                    <!-- Header Section -->
+                    <div class="mh-card-header">
+                        <div class="d-flex justify-content-between align-items-start mb-3">
+                            <div>
+                                <h4 class="mh-monster-name mb-1">{{monster.name}}</h4>
+                                <small class="mh-card-meta">#{{monster.id}} · {{monster.type}} ·
+                                    {{monster.species}}</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Description -->
+                    <div class="mh-card-section">
+                        <p class="mh-description mb-0">{{monster.description}}</p>
+                    </div>
+
+                    <!-- Elements Section -->
+                    <div class="mh-card-section">
+                        <h6 class="mh-section-title">Elementos</h6>
+                        <div class="d-flex flex-wrap gap-2">
+                            @for (element of monster.elements; track $index) {
+                            <span class="mh-badge-element">{{element}}</span>
+                            }
+                        </div>
+                    </div>
+
+                    <!-- Weaknesses Section -->
+                    <div class="mh-card-section">
+                        <h6 class="mh-section-title">Debilidades</h6>
+                        <div class="d-flex flex-wrap gap-2">
+                            @for (weakness of monster.weaknesses; track $index) {
+                            <span class="mh-badge-weakness">{{weakness.element}}
+                                <small>{{weakness.stars}}★</small></span>
+                            }
+                        </div>
+                    </div>
+
+                    <!-- Locations Section -->
+                    <div class="mh-card-section">
+                        <h6 class="mh-section-title">Ubicaciones</h6>
+                        <ul class="mh-list mb-0">
+                            @for (location of monster.locations; track $index) {
+                            <li class="mh-list-item">
+                                <span class="mh-icon">📍</span>
+                                <span>{{location.name}} ({{location.zoneCount}} zonas)</span>
+                            </li>
+                            }
+                        </ul>
+                    </div>
+
+                    <!-- Resistances Section -->
+                    <div class="mh-card-section">
+                        <h6 class="mh-section-title">Resistencias</h6>
+                        <div class="d-flex flex-wrap gap-2">
+                            @for (resistance of monster.resistances; track $index) {
+                            <span class="mh-badge-resistance">{{resistance.element}}</span>
+                            }
+                        </div>
+                    </div>
+
+                    <!-- Ailments Section -->
+                    <div class="mh-card-section">
+                        <h6 class="mh-section-title">Dolencias ({{monster.ailments.length}})</h6>
+                        <small class="text-muted">Total de dolencias registradas</small>
+                    </div>
+
+                    <!-- Rewards Section -->
+                    <div class="mh-card-section mh-rewards-section">
+                        <h6 class="mh-section-title">Recompensas</h6>
+                        <div class="mh-rewards-grid">
+                            @for (reward of monster.rewards; track $index; let i = $index) {
+                            @if (i < 3) { <div class="mh-reward-item">
+                                <p class="mh-reward-name mb-1"><strong>{{reward.item.name}}</strong></p>
+                                <small class="text-muted">Rareza: {{reward.item.rarity}}</small>
+                                <div class="mh-reward-chance">{{reward.conditions[0]?.chance || 0}}%</div>
+                        </div>
+                        }
+                        }
+                    </div>
+                </div> <!-- Footer -->
+                <div class="mh-card-footer">
+                    <span class="mh-footer-stat">{{monster.ailments.length}} Dolencias</span>
+                    <span class="mh-footer-stat">{{monster.resistances.length}} Resistencias</span>
                 </div>
-                <div class="card-footer small text-muted">ID: {{arma.id}}</div>
             </div>
             }
         </div>
-    </div> -->
+    </div>
 
+    <!-- NOOOOOOO TOCAR -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <h1 class="display-4 fw-bold mb-2" style="color: #00d9ff;">Monster Hunter Weapons Database</h1>
+            <p class="lead" style="color: #b0b0b0;">Explora todos las Armas con información detallada</p>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-12">
+            <div class="d-flex flex-wrap gap-4 justify-content-center">
+                @for (arma of allWeapons; track arma.id) {
+                <div class="mh-monster-card">
+                    <!-- Header Section -->
+                    <div class="mh-card-header">
+                        <div class="d-flex justify-content-between align-items-start mb-3">
+                            <div>
+                                <h4 class="mh-monster-name mb-1">{{arma.name}}</h4>
+                                <small class="mh-card-meta">#{{arma.id}} · {{arma.type}} ·
+                                    </small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Description -->
+                    <div class="mh-card-section">
+                        <p class="mh-description mb-0">DISPLAY DATA: {{arma.attack.display}}</p>
+                        <p class="mh-description mb-0">RAW DATA: {{arma.attack.raw}}</p>
+                    </div>
+
+                    <!-- Elements Section -->
+                    <div class="mh-card-section">
+                        <h6 class="mh-section-title">Elementos</h6>
+                        <div class="d-flex flex-wrap gap-2">
+                            @if (arma.elements.length == 0) {
+                                <span class="mh-badge-element">No hay elementos</span>
+                            }
+                            @else {
+                                @for (element of arma.elements; track $index) {
+                                <span class="mh-badge-element">{{element.type}}</span>
+                                <span class="mh-badge-element">{{element.damage}}</span>
+                                }
+                            }
+                        </div>
+                    </div>
+
+                    <!-- Weaknesses Section -->
+                    <div class="mh-card-section">
+                        <h6 class="mh-section-title">Debilidades</h6>
+                        <div class="d-flex flex-wrap gap-2">
+                            @for (weakness of arma.elements; track $index) {
+                            <span class="mh-badge-weakness">{{weakness.damage}}
+                                <small>{{weakness.type}}★</small></span>
+                            }
+                        </div>
+                    </div>
+
+
+                    <!-- Ailments Section -->
+                    <div class="mh-card-section">
+                        <h6 class="mh-section-title">Rarity ({{arma.rarity}})</h6>
+                    </div>
+                </div>
+                }
+            </div>
+        </div>
+    </div>
 </div>

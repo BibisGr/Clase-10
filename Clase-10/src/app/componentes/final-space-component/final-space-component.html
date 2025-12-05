@@ -1,35 +1,55 @@
-<h1>Final Space</h1>
-<div class="d-flex flex-wrap justify-content-around">
-    @for (personaje of characterAll; track personaje.id) {
-    <div class="card">
-        <div class="card-header">
-            <img src={{personaje.img_url}} alt={{personaje.name}}>
-        </div>
+<section class="container py-5">
+    <h1 class="mb-4 text-white">Final Space — Personajes</h1>
+    <div class="d-flex flex-wrap gap-4 justify-content-center">
+        @for (personaje of characterAll; track personaje.id) {
+        <div>
+            <div class="card fs-card d-flex flex-column"
+                style="width: 280px; height: 600px; border: 2px solid #00d9ff; background: linear-gradient(135deg, #0a0e27 0%, #1a1f3a 100%); overflow: hidden;">
+                <img src="{{personaje.img_url}}" class="card-img-top" alt="{{personaje.name}}"
+                    style="border-bottom: 2px solid #00d9ff; height: 300px; width: 100%; aspect-ratio: 9 / 16;">
+                <div class="card-body d-flex flex-column" style="color: #e0e0e0; flex: 1; overflow-y: auto;">
+                    <h5 class="card-title mb-1" style="color: #00d9ff; font-weight: bold;">{{personaje.name}}</h5>
+                    <div class="mb-2">
+                        <span class="badge me-1"
+                            style="background-color: #00d9ff; color: #0a0e27; font-weight: bold;">{{personaje.status}}</span>
+                        <span class="badge me-1"
+                            style="background-color: #1a1f3a; color: #00d9ff; border: 1px solid #00d9ff;">{{personaje.gender}}</span>
+                        <span class="badge"
+                            style="background-color: #1a1f3a; color: #00d9ff; border: 1px solid #00d9ff;">{{personaje.hair}}</span>
+                    </div>
 
-        <div class="card-body">
-            <h2>{{personaje.name}}</h2>
-            <ul>
-                <h6>Alias:</h6>
-                @for (alias of personaje.alias; track $index) {
-                    <li>{{alias}}</li>
-                }
-            </ul>
-            <p>Gender: {{personaje.gender}}</p>
-            <p>Hair: {{personaje.hair}}</p>
-            <p>Origin: {{personaje.origin}}</p>
-            <p>Specie: {{personaje.species}}</p>
-            <p>Status: {{personaje.status}}</p>
-            <h6>Habilities</h6>
-            <ul>
-                @for (habilidad of personaje.abilities; track $index) {
-                    <li>{{habilidad}}</li>
-                }
-            </ul>
+                    <p class="small mb-2" style="color: #b0b0b0;">Origen: {{personaje.origin}}</p>
+
+                    <div class="mb-2">
+                        <strong class="small" style="color: #00d9ff;">Alias</strong>
+                        <div class="mt-1">
+                            @for (alias of personaje.alias; track $index) {
+                            <span class="badge me-1"
+                                style="background-color: #1a1f3a; color: #00d9ff; border: 1px solid #00d9ff; font-size: 0.75rem;">{{alias}}</span>
+                            }
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <strong class="small" style="color: #00d9ff;">Habilidades</strong>
+                        <ul class="small mt-2"
+                            style="color: #b0b0b0; margin-bottom: 0; padding-left: 1.25rem; max-height: 120px; overflow-y: auto;">
+                            @for (habilidad of personaje.abilities; track $index) {
+                            <li style="margin-bottom: 0.25rem; font-size: 0.85rem;">{{habilidad}}</li>
+                            }
+                        </ul>
+                    </div>
+                </div>
+                <div class="mt-auto w-100">
+                    <a class="btn btn-sm w-100" href="#/personaje/{{personaje.id}}"
+                        style="background-color: #00d9ff; color: #0a0e27; font-weight: bold; border: none; border-radius: 0;">Ver
+                        detalles</a>
+                </div>
+                <div class="card-footer"
+                    style="background-color: #1a1f3a; color: #00d9ff; border-top: 1px solid #00d9ff; padding: 0.5rem; font-size: 0.85rem;">
+                    ID: {{personaje.id}}</div>
+            </div>
         </div>
-        <div class="card-footar">
-            <p>ID:{{personaje.species}}</p>
-        </div>
+        }
     </div>
-
-    }
-</div>
+</section>

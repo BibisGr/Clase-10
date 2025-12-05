@@ -1,28 +1,175 @@
- .mh-card {
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
-    border-radius: 8px;
+/* Styles for Monster Hunter component - Dark Mode */
+
+.mh-monster-card {
+    width: 350px;
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 217, 255, 0.1);
     overflow: hidden;
+    transition: all 0.3s ease;
+    border-left: 5px solid #00d9ff;
+    display: flex;
+    flex-direction: column;
+    border: 1px solid rgba(0, 217, 255, 0.2);
 }
 
-.mh-card .description {
-    max-height: 10em;
-    /* approx 2 lines */
-    overflow: hidden;
-    text-overflow: ellipsis;
+.mh-monster-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px rgba(0, 217, 255, 0.3);
+    border-left-color: #00ff88;
+    border-color: rgba(0, 217, 255, 0.4);
 }
 
-.mh-card .card-header {
-    background: linear-gradient(90deg, #f8f9fa, #eef2f6);
+.mh-card-header {
+    background: linear-gradient(135deg, #00d9ff 0%, #0099cc 100%);
+    color: #0f0f1e;
+    padding: 1.5rem;
 }
 
-.mh-card .badge {
+.mh-monster-name {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #0f0f1e;
+    margin: 0;
+}
+
+.mh-card-meta {
+    color: rgba(15, 15, 30, 0.8);
+    display: block;
+    margin-top: 0.5rem;
+}
+
+.mh-card-section {
+    padding: 1rem 1.5rem;
+    border-bottom: 1px solid rgba(0, 217, 255, 0.1);
+}
+
+.mh-card-section:last-child {
+    border-bottom: none;
+}
+
+.mh-section-title {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: #00d9ff;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 0.75rem;
+}
+
+.mh-description {
+    font-size: 0.95rem;
+    color: #d0d0d0;
+    line-height: 1.5;
+}
+
+/* Badge styles */
+.mh-badge-element,
+.mh-badge-weakness,
+.mh-badge-resistance {
+    display: inline-block;
+    padding: 0.4rem 0.8rem;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+.mh-badge-element {
+    background: linear-gradient(135deg, #00d9ff 0%, #0099cc 100%);
+    color: #0f0f1e;
     font-weight: 600;
 }
 
-.mh-card .list-group-item {
-    background: transparent;
+.mh-badge-weakness {
+    background: linear-gradient(135deg, #ff006e 0%, #ff3366 100%);
+    color: white;
 }
 
-.mh-card .card-footer {
-    background: transparent;
+.mh-badge-resistance {
+    background: rgba(0, 217, 255, 0.15);
+    color: #00d9ff;
+    border: 1px solid #00d9ff;
+}
+
+/* List styles */
+.mh-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.mh-list-item {
+    display: flex;
+    align-items: center;
+    padding: 0.5rem 0;
+    font-size: 0.9rem;
+    color: #b0b0b0;
+}
+
+.mh-icon {
+    margin-right: 0.5rem;
+    font-size: 1.1rem;
+}
+
+/* Rewards section */
+.mh-rewards-section {
+    flex: 1;
+}
+
+.mh-rewards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+    gap: 1rem;
+}
+
+.mh-reward-item {
+    background: rgba(0, 217, 255, 0.08);
+    padding: 0.75rem;
+    border-radius: 8px;
+    border-left: 3px solid #ff006e;
+    position: relative;
+    border: 1px solid rgba(0, 217, 255, 0.15);
+}
+
+.mh-reward-name {
+    font-size: 0.85rem;
+    color: #00d9ff;
+    font-weight: 600;
+}
+
+.mh-reward-chance {
+    position: absolute;
+    top: -8px;
+    right: 8px;
+    background: linear-gradient(135deg, #ff006e 0%, #ff3366 100%);
+    color: white;
+    padding: 0.25rem 0.5rem;
+    border-radius: 12px;
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+/* Footer */
+.mh-card-footer {
+    background: rgba(0, 217, 255, 0.05);
+    padding: 1rem 1.5rem;
+    display: flex;
+    justify-content: space-around;
+    gap: 1rem;
+    flex-wrap: wrap;
+    border-top: 1px solid rgba(0, 217, 255, 0.1);
+}
+
+.mh-footer-stat {
+    font-size: 0.85rem;
+    color: #00d9ff;
+    font-weight: 600;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .mh-monster-card {
+        width: 100%;
+        max-width: 400px;
+    }
 }
